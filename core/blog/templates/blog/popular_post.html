@@ -1,0 +1,6 @@
+<h1>پست‌های محبوب</h1>
+<ul>
+    {% for post in posts %}
+    <li>{{ post.name }} - {{ post.created_at }}</li>
+    {% endfor %}
+</ul>

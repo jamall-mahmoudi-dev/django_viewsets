@@ -1,0 +1,35 @@
+{% load blog_tags %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form action="{% url 'blog:test' %}" method="post">
+        {% csrf_token %}
+        <label name:></label>
+        <input name="name" type="text">
+        <button> submit </button>
+    </form>
+</body>
+<body>
+    <!-- {{posts}}
+    {% for p in posts %}
+    <h1>{{p.name}}</h1>s
+    <p>{{p.email}}</p> 
+    <p>{{p.created_at}}</p> 
+    {% endfor %} -->
+</body>
+<body>
+    <h1>TEST ... </h1>
+    <p>{% popular_post %}</p>
+    <h1> test: {% salam %}</h1>
+    <p>{% multiply 3 5 %}</p>
+    <p> test: {% current_time "%Y-%m-%d %H:%M:%S" %}</p>
+    <p>{% current_time "%H:%M:%S" as now %}</p>
+    <p>Current time: {{ now }}</p>
+
+   </body>
+</html>

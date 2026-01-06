@@ -1,0 +1,32 @@
+<h1>لیست پست‌ها</h1>
+
+{% for post in page_obj %}
+    <article>
+        <h3>{{ post.title }}</h3>
+        <p>{{ post.body|truncatewords:20 }}</p>
+        <hr>
+    </article>
+{% empty %}
+    <p>هیچ پستی برای نمایش وجود ندارد</p>
+{% endfor %}
+
+<!-- دکمه‌های Pagination -->
+<div style="margin-top:20px;">
+
+    {% if page_obj.has_previous %}
+        <a href="?page={{ page_obj.previous_page_number }}">قبلی</a>
+    {% endif %}
+
+    {% for num in page_obj.paginator.page_range %}
+        {% if page_obj.number == num %}
+            <strong>{{ num }}</strong>
+        {% else %}
+            <a href="?page={{ num }}">{{ num }}</a>
+        {% endif %}
+    {% endfor %}
+
+    {% if page_obj.has_next %}
+        <a href="?page={{ page_obj.next_page_number }}">بعدی</a>
+    {% endif %}
+
+</div>

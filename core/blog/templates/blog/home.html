@@ -1,0 +1,52 @@
+<!-- {% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post Detail</title>
+</head>
+<body>
+
+<h1>Django Class test home.html</h1>
+
+<h1>{{ posts.name }}</h1>
+<p>{{ posts.message }}</p>
+
+{% if posts.status == 0 %}
+    <small>{{ posts.created_at }}</small>
+{% endif %}
+
+</body>
+</html> -->
+
+<!-- ############################################ -->
+{% load static %}
+<!-- {% load blog_tags %} -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>All Posts </title>
+</head>
+<body>
+
+<h1>All Posts For Test  </h1>
+
+{% for post in posts %}
+    {% include 'blog/post_item.html' with post=post %}
+{% empty %}
+    <p>No posts found.</p>
+{% endfor %}
+
+<h2> Tekrar inclued template </h2>
+
+{% for post in posts %}
+    {% include 'blog/post_item.html' with post=post %}
+{% empty %}
+    <p>No posts found.</p>
+{% endfor %}
+
+</body>
+</html>
+
